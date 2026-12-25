@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="「100억 부자」(@100ukbooja) 공식 영상 아카이브 — 국민연금·건강보험료·세액공제·ISA를 제도 원문 기준으로 정리한 요약·출처 검색 사이트">
+<meta property="og:title" content="「100억 부자」 아카이브">
+<meta property="og:description" content="매일 아침 3분, 알아두면 돈이 되는 생활 재테크 — 국민연금·건강보험료·세액공제·ISA를 제도 원문 기준으로 정리한 영상 요약·1차 출처 아카이브">
+<meta property="og:type" content="website">
+<title>「100억 부자」 아카이브</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1D42'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F5C443'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand-row">
+      <div class="brand"><span class="brand-dot" aria-hidden="true"></span>100억 부자 <span class="brand-sub">아카이브</span></div>
+      <a class="yt-pill" href="https://www.youtube.com/@100ukbooja" target="_blank" rel="noopener">YouTube 채널</a>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="검색 (예: 국민연금, 건보료, 임의계속가입, ISA)" aria-label="영상 검색 (제목·요약·태그·출처)">
+      <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="분류"></nav>
+  <nav class="subtabs" id="subtabs" aria-label="세부 분류" hidden></nav>
+
+  <section id="heroWrap" aria-label="최신 방송"></section>
+
+  <div class="list-head">
+    <span id="countLabel">불러오는 중…</span>
+    <span class="hint">카드를 눌러 요약·출처 보기</span>
+  </div>
+  <main id="list" class="grid" aria-live="polite"></main>
+
+  <section id="upcomingWrap" class="upcoming-wrap" hidden aria-label="공개 예정">
+    <div class="upcoming-head">
+      <h3 class="upcoming-title"><span class="dot" aria-hidden="true"></span>공개 예정 <span id="upcomingCount"></span></h3>
+      <span class="upcoming-note">예약 발행된 영상입니다 · 공개 시각 이후 YouTube에서 시청할 수 있습니다</span>
+    </div>
+    <div id="upcoming" class="grid"></div>
+  </section>
+
+  <footer class="foot">
+    <strong>「100억 부자」 아카이브</strong> · 더리치랩(주) 제작<br>
+    <a href="https://www.youtube.com/@100ukbooja" target="_blank" rel="noopener">YouTube 공식 채널 @100ukbooja</a> ·
+    <a href="privacy.html">개인정보처리방침</a>
+    <p class="foot-disclaimer">이 아카이브의 모든 영상은 제도 설명이며 투자·보험 가입 권유가 아닙니다. 채널 영상의 요약과 1차 출처를 정리한 정적 사이트이며, 개인정보를 수집하지 않습니다.</p>
+  </footer>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden tabindex="-1">
+  <div class="sheet-head">
+    <span id="sheetTag" class="sheet-tag"></span>
+    <button id="closeBtn" class="close-btn" type="button" aria-label="닫기">×</button>
+  </div>
+  <div class="sheet-scroll" id="sheetScroll">
+    <div class="sheet-thumb"><img id="sheetImg" alt=""></div>
+    <h2 id="sheetTitle" class="sheet-title"></h2>
+    <p id="sheetMeta" class="sheet-meta"></p>
+    <p id="sheetSum" class="sheet-sum"></p>
+
+    <div class="sheet-block" id="knWrap" hidden>
+      <div class="sec-title">핵심 숫자</div>
+      <div id="knGrid" class="kn-grid"></div>
+    </div>
+
+    <div class="sheet-block" id="ptsWrap" hidden>
+      <div class="sec-title">오늘 챙길 포인트</div>
+      <ol id="ptsList" class="pts"></ol>
+    </div>
+
+    <div class="sheet-block" id="notesWrap" hidden>
+      <div class="sec-title">조건 · 주의</div>
+      <div class="notes-box"><ul id="notesList"></ul></div>
+    </div>
+
+    <div class="sheet-block" id="srcWrap" hidden>
+      <div class="sec-title">1차 출처 <span style="font-weight:600;color:var(--muted);font-size:12px">텍스트 표기</span></div>
+      <ul id="srcList" class="src-list"></ul>
+    </div>
+
+    <div class="disclosure" id="disclosureBox"></div>
+    <div class="sponsor" id="sponsorBox" hidden></div>
+  </div>
+  <div class="sheet-foot">
+    <button id="footCloseBtn" class="btn-sub" type="button">닫기</button>
+    <a id="ytBtn" class="btn-primary" href="#" target="_blank" rel="noopener">YouTube에서 보기</a>
+    <button id="schedBtn" class="btn-primary" type="button" disabled hidden>공개 예정</button>
+  </div>
+</section>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="「100억 부자 레터」 — 알아두면 지키고, 모르면 새는 돈. 매주 월요일 오전 7시 30분, 세금·연금·건보료·지원금을 3분 분량 이메일로 정리해 보내드립니다. 무료 구독.">
+<title>주간 레터 구독 · 「100억 부자」</title>
+<!--
+  초안: dailyshoplab.github.io/100ukbooja/subscribe.html 로 올릴 파일 (아직 배포하지 않음)
+  발행 전 교체:
+   1) https://docs.google.com/forms/d/e/1FAIpQLSfaTnYW-woAfCqssrBCKbAPM4WKdQeec2wJCp69v8hFyPnXFA/viewform → 「100억 부자 레터」 구글 폼 응답 링크
+   2) 개인정보처리방침 링크(privacy.html)는 web/privacy-100ukbooja.html 개정안을 같은 폴더에 먼저 올릴 것
+   3) 이 사이트는 assets/styles.css·index.html 과 같은 폴더 기준 상대경로(privacy.html, index.html)를 쓴다.
+  금지 표현 0건 확인(금지어 목록은 02 문서 참조). 무료 레터 내용만 담았음(2026-12-30 대표님 확정).
+-->
+<style>
+  :root {
+    --bg: #F1F4FA; --surface: #FFFFFF; --fill: #E8EEF7; --text: #0D1B33; --muted: #5A6880;
+    --accent: #122E63; --on-accent: #FFFFFF; --brand: #E3A100; --gold: #F5C443; --gold-ink: #10203F;
+    --border: #DCE4F0; --shadow: 0 10px 30px rgba(13, 27, 51, .08);
+    --hero-1: #0B1D42; --hero-2: #1A3F7D; --r: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #081327; --surface: #0F2140; --fill: #172C51; --text: #F1F5FC; --muted: #A2B3CE;
+      --accent: #F5C443; --on-accent: #0A1730; --brand: #F5C443; --gold: #F5C443; --gold-ink: #10203F;
+      --border: #1F3559; --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+      --hero-1: #0F254E; --hero-2: #1B427F;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.6; word-break: keep-all; }
+  a { color: inherit; }
+  .top { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .top-in { max-width: 880px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { font-size: 19px; font-weight: 800; letter-spacing: -.03em; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); flex: none; }
+  .pill-link { height: 36px; padding: 0 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+    font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+  .hero { margin: 22px 0 0; border-radius: var(--r); padding: 36px 24px 30px; text-align: center; color: #fff;
+    background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); }
+  .badge { display: inline-block; background: var(--gold); color: var(--gold-ink); font-size: 11.5px; font-weight: 800; padding: 5px 12px; border-radius: 99px; }
+  .hero h1 { margin: 16px 0 10px; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.32; letter-spacing: -.02em; font-weight: 800; }
+  .hero p { margin: 0 auto; max-width: 580px; color: #C6D3EA; font-size: 15px; line-height: 1.7; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 22px; padding: 0 26px;
+    border-radius: 12px; background: var(--gold); color: var(--gold-ink); font-size: 16.5px; font-weight: 800; text-decoration: none; }
+  .micro { margin: 10px 0 0; font-size: 12.5px; color: #9FB0C8; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 20px; margin-top: 16px; box-shadow: var(--shadow); }
+  .card h2 { margin: 0 0 12px; font-size: 19px; letter-spacing: -.02em; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.65; }
+  .list .ico { flex: none; font-size: 18px; line-height: 1.3; }
+  .list b { font-weight: 800; }
+  .when { background: var(--fill); border-radius: 12px; padding: 14px 16px; font-weight: 800; font-size: 16px; text-align: center; }
+  .when small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .btn-line { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 10px;
+    border: 1.5px solid var(--accent); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; margin-top: 8px; }
+  .legal { margin-top: 18px; padding: 18px 16px; border-radius: 14px; background: var(--fill); font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+  .legal ul { margin: 0; padding-left: 18px; }
+  footer { margin: 22px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.8; }
+  footer a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>100억 부자 <span class="brand-sub">아카이브</span></div>
+    <a class="pill-link" href="index.html">아카이브</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge">무료 주간 레터 · 생활금융</span>
+    <h1>알면 지키고, 모르면 새는 돈<br>— 100억 부자 레터</h1>
+    <p>직장인·사회초년생이 매주 한 통으로 챙기는 생활금융.<br>세금·연금·건보료·지원금·부동산까지, 숫자 하나로 요약해 3분이면 읽습니다.</p>
+    <!-- 발행 전 교체: 구글 폼 응답 링크 -->
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfaTnYW-woAfCqssrBCKbAPM4WKdQeec2wJCp69v8hFyPnXFA/viewform" target="_blank" rel="noopener">100억 부자 레터 무료 구독하기</a>
+    <p class="micro">이메일 주소 하나만 입력하면 됩니다. 언제든 수신거부할 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>매주 이 세 가지를 보내드립니다</h2>
+    <ul class="list">
+      <li><span class="ico" aria-hidden="true">①</span><span><b>이번 주 가장 많이 본 「100억 부자」 영상 1편</b> — 3분 요약 + 오늘 바로 해볼 체크리스트</span></li>
+      <li><span class="ico" aria-hidden="true">②</span><span><b>3대 코너 새 영상 한 통에 보기</b> — 내 통장 새는 돈 · 실제 사건 · 자산 격차</span></li>
+      <li><span class="ico" aria-hidden="true">③</span><span><b>놓치면 돈 되는 마감 알림</b> — 청약·지원금·절세 신청 기한을 미리 챙겨 드립니다</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>발송 주기</h2>
+    <div class="when">매주 월요일 오전 7시 30분, 1통 · 읽는 시간 3분
+      <small>한 주의 시작에 챙기면 좋은 생활금융만 골라 담았습니다.</small></div>
+  </section>
+
+  <section class="card">
+    <h2>숫자 하나로 요약하고, 1차 출처로 확인합니다</h2>
+    <p class="sub">「100억 부자」는 국민연금·건강보험료·세액공제·ISA처럼 생활 속 돈 문제를 제도 원문 기준으로 정리하는 채널입니다. 레터의 모든 숫자도 공개된 1차 자료로 확인한 뒤 싣습니다.</p>
+    <a class="btn-line" href="https://www.youtube.com/@100ukbooja" target="_blank" rel="noopener">채널 먼저 둘러보기</a>
+  </section>
+
+  <section class="legal">
+    <ul>
+      <li>100억 부자 레터는 생활금융 제도 설명이며, 특정 금융상품의 가입·투자를 권유하지 않습니다.</li>
+      <li>수치는 발행 시점의 공개 자료 기준이며, 제도는 변경될 수 있습니다. 개별 세무·법률 자문이 아닙니다.</li>
+      <li>개인정보: 입력하신 이메일 주소는 레터 발송 목적으로만 사용하며, 수신거부는 언제든 가능합니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</li>
+      <li>운영: 더리치랩(주) · 문의: <a href="mailto:100ukbooja@gmail.com">100ukbooja@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div><a href="index.html">← 아카이브로 돌아가기</a> · <a href="https://www.youtube.com/@100ukbooja" target="_blank" rel="noopener">YouTube @100ukbooja</a> · <a href="privacy.html">개인정보처리방침</a></div>
+    <div>구독 신청서는 Google Forms로 열립니다.</div>
+  </footer>
+
+</main>
+</body>
+</html>
